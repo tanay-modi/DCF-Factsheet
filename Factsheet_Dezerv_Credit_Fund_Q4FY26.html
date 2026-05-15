@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dezerv Credit Fund — Q4FY26 Investor Update</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep-navy: #09162b;
+  --midnight: #0b2847;
+  --slate: #3d4b66;
+  --muted-steel: #6a778d;
+  --soft-grey-blue: #f3f8fb;
+  --light-neutral: #dadee4;
+  --soft-blush: #fcf1f0;
+  --pale-grey: #b7c5cf;
+  --accent: #b55a3d;
+  --accent-light: #df9486;
+  --growth: #66ab84;
+  --muted-growth: #a7c5b5;
+  --white: #ffffff;
+  --radius: 6px;
+  --shadow: 0 2px 16px rgba(9,22,43,0.06);
+  --shadow-hover: 0 4px 24px rgba(9,22,43,0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--soft-grey-blue);
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === CONFIDENTIALITY RIBBON === */
+.ribbon {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--deep-navy);
+  color: rgba(255,255,255,0.6);
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  text-align: center; padding: 7px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* === SCROLL PROGRESS === */
+.scroll-progress {
+  position: fixed; top: 27px; left: 0; z-index: 99;
+  height: 2px; background: var(--accent);
+  width: 0%; transition: width 0.1s linear;
+}
+
+/* === CONTAINER === */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 50px 16px 48px;
+}
+
+/* === HERO === */
+.hero {
+  background: var(--deep-navy);
+  border-radius: 10px;
+  padding: clamp(48px, 6vw, 80px) clamp(32px, 5vw, 64px);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -120px; right: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(181,90,61,0.12);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -60px; left: 40%;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+.hero .tag {
+  display: inline-block;
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 700; color: var(--white);
+  line-height: 1.15; margin-bottom: 8px;
+}
+.hero .subtitle {
+  font-size: 15px; font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 6px;
+}
+.hero .quarter-badge {
+  display: inline-block;
+  margin-top: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  padding: 8px 18px;
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.7);
+}
+.hero .quarter-badge strong {
+  color: rgba(255,255,255,0.9);
+}
+
+/* === SECTION === */
+.section {
+  margin-bottom: 32px;
+}
+.section-label {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700; color: var(--deep-navy);
+  margin-bottom: 16px;
+}
+.divider-accent {
+  width: 40px; height: 2px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* === CARDS === */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+
+.card-accent {
+  border-top: 3px solid var(--accent);
+}
+
+/* === STAT GRID === */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-block {
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 3px solid var(--accent);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-block .number {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700; color: var(--accent);
+  line-height: 1.1;
+}
+.stat-block .label {
+  font-size: 11px; font-weight: 600;
+  color: var(--deep-navy);
+  margin-top: 6px;
+}
+.stat-block .sub {
+  font-size: 10px; font-weight: 400;
+  color: var(--muted-steel);
+  margin-top: 2px;
+}
+
+/* === INVESTOR LETTER === */
+.letter-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.letter-card p {
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.letter-card .sign {
+  margin-top: 20px;
+  border-top: 1px solid var(--light-neutral);
+  padding-top: 16px;
+}
+.letter-card .sign .name {
+  font-weight: 700; color: var(--deep-navy);
+}
+
+/* === TABLES === */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  background: var(--white);
+}
+thead th {
+  background: var(--deep-navy);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--light-neutral);
+}
+thead th.center { text-align: center; }
+tbody td {
+  padding: 9px 14px;
+  color: var(--slate);
+  border-bottom: 1px solid rgba(218,222,228,0.45);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--soft-grey-blue); }
+tbody td.center { text-align: center; }
+tbody td.accent { color: var(--accent); font-weight: 600; }
+tbody td.bold { font-weight: 600; color: var(--deep-navy); }
+td .rationale { font-size: 10.5px; line-height: 1.55; }
+td .rationale ul { margin: 0; padding-left: 14px; }
+td .rationale li { margin-bottom: 2px; }
+td .rationale .num { color: var(--accent); font-weight: 600; }
+td .rationale .highlight { color: var(--deep-navy); font-weight: 600; }
+tfoot td {
+  padding: 10px 14px;
+  font-weight: 700;
+  color: var(--deep-navy);
+  border-top: 2px solid var(--light-neutral);
+  background: var(--soft-grey-blue);
+}
+
+/* === FUND CARD === */
+.fund-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.fund-header h3 {
+  font-size: 17px; font-weight: 700;
+  color: var(--deep-navy);
+}
+.yield-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(102,171,132,0.12);
+  color: var(--growth);
+  font-size: 12px; font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.yield-badge .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--growth);
+}
+
+.fund-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.spec-item {
+  background: var(--soft-grey-blue);
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+.spec-item .spec-label {
+  font-size: 9px; font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-steel);
+  margin-bottom: 2px;
+}
+.spec-item .spec-value {
+  font-size: 13px; font-weight: 600;
+  color: var(--deep-navy);
+}
+
+/* === TEAM === */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.team-member {
+  background: var(--soft-grey-blue);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.team-member .tm-name {
+  font-size: 13px; font-weight: 700;
+  color: var(--deep-navy);
+}
+.team-member .tm-role {
+  font-size: 10px; font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.team-member .tm-desc {
+  font-size: 10px; color: var(--muted-steel);
+  line-height: 1.5;
+}
+
+/* === CALLOUT === */
+.callout {
+  background: rgba(181,90,61,0.05);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 12px;
+}
+
+/* === NEW / EXIT BADGE === */
+.badge-new {
+  display: inline-block;
+  background: rgba(102,171,132,0.15);
+  color: var(--growth);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+.badge-exit {
+  display: inline-block;
+  background: rgba(181,90,61,0.10);
+  color: var(--accent);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+.badge-pending {
+  display: inline-block;
+  background: rgba(106,119,141,0.12);
+  color: var(--muted-steel);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+
+/* === FOOTNOTES === */
+.footnotes {
+  font-size: 9px;
+  color: var(--muted-steel);
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.disclaimer-box {
+  background: var(--soft-blush);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 9px;
+  color: var(--muted-steel);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+/* === DARK SECTION === */
+.dark-section {
+  background: var(--deep-navy);
+  border-radius: 10px;
+  padding: 40px 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.dark-section::before {
+  content: '';
+  position: absolute; top: -80px; right: -40px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 1px solid rgba(181,90,61,0.10);
+}
+.dark-section h2 {
+  font-size: 22px; font-weight: 700;
+  color: var(--white); margin-bottom: 12px;
+}
+.dark-section p {
+  color: rgba(255,255,255,0.42);
+  font-size: 12px;
+}
+
+/* === ABOUT SECTION === */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+/* === FOOTER === */
+.footer {
+  text-align: center;
+  padding: 32px 16px;
+  font-size: 9px;
+  color: var(--muted-steel);
+}
+.footer .brand {
+  font-size: 14px; font-weight: 700;
+  color: var(--deep-navy);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+
+/* === SEPARATOR === */
+.sep { height: 1px; background: var(--light-neutral); margin: 24px 0; }
+
+/* === UPDATE MARKER === */
+.update-marker {
+  font-size: 9px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* === NAV PILLS === */
+.nav-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.nav-pill {
+  font-size: 10px; font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--slate);
+  border: 1px solid var(--light-neutral);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-pill:hover, .nav-pill.active {
+  background: var(--deep-navy);
+  color: var(--white);
+  border-color: var(--deep-navy);
+}
+
+@media (max-width: 640px) {
+  .container { padding: 42px 8px 40px; }
+  .hero { padding: 28px 16px; }
+  .letter-card { padding: 16px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 16px; }
+  thead th, tbody td { padding: 5px 6px; font-size: 9px; }
+  .fund-specs { grid-template-columns: repeat(2, 1fr) !important; }
+  .team-grid { grid-template-columns: 1fr !important; }
+}
+
+@media print {
+  .ribbon, .scroll-progress, .nav-pills { display: none !important; }
+  body { background: #fff !important; font-size: 11px; }
+  .container { padding: 0 !important; max-width: 100%; margin: 0; }
+  .hero { margin-bottom: 0; border-radius: 0; }
+  .section { page-break-inside: avoid; }
+  .card, .card-accent { box-shadow: none !important; border: 1px solid #dadee4; }
+  .table-wrap { box-shadow: none !important; overflow: visible !important; }
+  .stat-grid { grid-template-columns: repeat(4, 1fr) !important; }
+  .stat-block { box-shadow: none !important; border: 1px solid #dadee4; }
+  .fund-specs { grid-template-columns: repeat(5, 1fr) !important; }
+  .team-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .dark-section { border-radius: 0; }
+  details { display: block !important; }
+  details > summary { display: none !important; }
+  details > .table-wrap { display: block !important; }
+  .page-break { page-break-before: always; }
+  table { font-size: 10px; }
+  thead th { font-size: 9px; }
+  td ul.rationale { font-size: 10px; }
+  .callout { border: 1px solid #b55a3d; }
+  .disclaimer-box { border: 1px solid #dadee4; }
+}
+
+/* === BULLET RATIONALE === */
+td ul.rationale {
+  margin: 0; padding: 0 0 0 14px;
+  list-style: disc;
+  font-size: inherit;
+  line-height: 1.5;
+}
+td ul.rationale li {
+  margin-bottom: 2px;
+}
+td ul.rationale li strong {
+  color: var(--accent);
+}
+
+/* === EXPANDABLE ROWS === */
+tr.asset-row { cursor: pointer; transition: background 0.15s; }
+tr.asset-row:hover { background: rgba(181,90,61,0.04) !important; }
+tr.asset-row td:first-child::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 9px;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+tr.asset-row.open td:first-child::before { transform: rotate(90deg); }
+tr.detail-row { display: none; }
+tr.detail-row.open { display: table-row; }
+tr.detail-row td {
+  background: var(--soft-blush) !important;
+  padding: 12px 14px !important;
+  border-bottom: 2px solid var(--light-neutral) !important;
+}
+/* Hide rationale column header */
+th.rationale-header { display: none; }
+
+@media print {
+  tr.asset-row td:first-child::before { content: ''; margin: 0; }
+  tr.detail-row { display: table-row !important; }
+  th.rationale-header { display: table-cell !important; }
+  tr.detail-row td { background: #fff !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Private and Confidential &bull; Not for Circulation</div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="container">
+
+<!-- ═══════════════════ COVER (Page 1 — full page) ═══════════════════ -->
+<section style="min-height:100vh;display:flex;flex-direction:column;margin:0 -16px;overflow:hidden;background:var(--soft-grey-blue);">
+  <!-- Top navy band with branding -->
+  <div style="background:var(--deep-navy);padding:40px 48px 48px;text-align:center;position:relative;">
+    <div style="position:absolute;top:-80px;right:-40px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(181,90,61,0.1);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-60px;left:30%;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,0.04);pointer-events:none;"></div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:24px;">DEZERV &nbsp; ALTERNATIVES</div>
+    <div style="width:40px;height:2px;background:var(--accent);margin:0 auto 20px;"></div>
+    <h1 style="font-family:'Poppins',sans-serif;font-size:clamp(28px,4.5vw,44px);font-weight:700;color:#fff;margin:0 0 10px;line-height:1.15;">Dezerv Credit Fund</h1>
+    <div style="font-size:15px;font-weight:400;color:rgba(255,255,255,0.45);margin-bottom:6px;">A Category II Alternative Investment Fund</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.3);">Investor Update for the Quarter Ended March 31, 2026</div>
+    <div style="display:inline-block;margin-top:20px;border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:7px 20px;font-size:12px;font-weight:500;color:rgba(255,255,255,0.65);">
+      <strong style="color:rgba(255,255,255,0.9);">Q4 FY26</strong> &nbsp;&middot;&nbsp; Quarter ended March 2026
+    </div>
+  </div>
+
+  <!-- Light body with milestone stat boxes -->
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 32px 40px;">
+    <div style="font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;">Key Highlights</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;max-width:900px;">
+      <!-- Stat 1 -->
+      <div style="background:#fff;border-radius:8px;padding:28px 16px 24px;text-align:center;border-top:3px solid var(--accent);box-shadow:0 2px 12px rgba(9,22,43,0.06);">
+        <div style="font-size:clamp(26px,3.5vw,38px);font-weight:700;color:var(--accent);line-height:1.1;">~279.8 Cr</div>
+        <div style="font-size:11px;font-weight:600;color:var(--deep-navy);margin-top:8px;">Total Commitment</div>
+        <div style="font-size:9px;color:var(--muted-steel);margin-top:2px;">Received (INR)</div>
+      </div>
+      <!-- Stat 2 -->
+      <div style="background:#fff;border-radius:8px;padding:28px 16px 24px;text-align:center;border-top:3px solid var(--accent);box-shadow:0 2px 12px rgba(9,22,43,0.06);">
+        <div style="font-size:clamp(26px,3.5vw,38px);font-weight:700;color:var(--accent);line-height:1.1;">~263 Cr</div>
+        <div style="font-size:11px;font-weight:600;color:var(--deep-navy);margin-top:8px;">Total Drawdown</div>
+        <div style="font-size:9px;color:var(--muted-steel);margin-top:2px;">Amount (INR)</div>
+      </div>
+      <!-- Stat 3 -->
+      <div style="background:#fff;border-radius:8px;padding:28px 16px 24px;text-align:center;border-top:3px solid var(--accent);box-shadow:0 2px 12px rgba(9,22,43,0.06);">
+        <div style="font-size:clamp(26px,3.5vw,38px);font-weight:700;color:var(--accent);line-height:1.1;">5</div>
+        <div style="font-size:11px;font-weight:600;color:var(--deep-navy);margin-top:8px;">Underlying Funds</div>
+        <div style="font-size:9px;color:var(--muted-steel);margin-top:2px;">Across private credit strategies</div>
+      </div>
+      <!-- Stat 4 -->
+      <div style="background:#fff;border-radius:8px;padding:28px 16px 24px;text-align:center;border-top:3px solid var(--accent);box-shadow:0 2px 12px rgba(9,22,43,0.06);">
+        <div style="font-size:clamp(26px,3.5vw,38px);font-weight:700;color:var(--accent);line-height:1.1;">~14.9%</div>
+        <div style="font-size:11px;font-weight:600;color:var(--deep-navy);margin-top:8px;">Running Gross Yield</div>
+        <div style="font-size:9px;color:var(--muted-steel);margin-top:2px;">Weighted avg, as on Mar 31, 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer bar -->
+  <div style="background:var(--deep-navy);padding:12px 32px;text-align:center;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase;">
+    Private and Confidential &bull; Not for Circulation
+  </div>
+</section>
+
+<!-- ═══════════════════ INVESTOR LETTER + PORTFOLIO (Page 2) ═══════════════════ -->
+<section class="section page-break">
+  <div class="section-label">Investor Communication</div>
+  <div class="letter-card" style="margin-bottom:24px;">
+    <p>Dear Investor,</p>
+    <p>Thank you for your investment in Dezerv Credit Fund, a scheme of Dezerv Alternatives Trust, a category II AIF ("Scheme"). We are pleased to provide you with the quarterly update on the Scheme. The Scheme held its first close on April 16, 2024. As of 31st March 2026, it has successfully raised total commitments amounting to ₹279.75 crore, and invested ~₹271 crore (including reinvestments) across 5 (five) funds.</p>
+    <p>Our investment strategy focuses on selecting underlying funds that are backed by fundamentally sound credit investments and managed by experienced teams. We evaluate potential investments based on a comprehensive set of factors, including, but not limited to, management quality, credit quality, and investment structure. Both qualitative and quantitative assessments are applied in the selection process to ensure robust decision-making.</p>
+    <p>We will keep you informed on any further investments in the Scheme. Thank you for your continued trust and support.</p>
+    <div class="sign">
+      <div>Thanking You,</div>
+      <div class="name">Investment Manager to the Scheme,</div>
+      <div>Dezerv Investments Private Limited</div>
+    </div>
+  </div>
+
+  <div class="section-label">Portfolio Overview</div>
+  <div class="section-title">Portfolio Holdings as on March 31, 2026</div>
+  <div class="divider-accent"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Underlying Funds</th>
+          <th class="center">Commitment<br>(INR Cr)</th>
+          <th class="center">Deployed<br>(INR Cr)</th>
+          <th class="center">First<br>Drawdown</th>
+          <th class="center">Final<br>Close</th>
+          <th>Key Investment<br>Personnel</th>
+          <th class="center">Fund Tenor<br>(Years)<sup>1</sup></th>
+          <th class="center">Running Gross<br>Fund Yield<sup>2</sup></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">Kotak Private Credit Fund</td>
+          <td class="center">50.00</td><td class="center">50.00</td>
+          <td class="center">May-2024</td><td class="center">Sep-2024</td>
+          <td>Mr. Anupam Iyer</td>
+          <td class="center">5.5</td><td class="center accent">~16.7%</td>
+        </tr>
+        <tr>
+          <td class="bold">ICICI Prudential CCOF – AIF II</td>
+          <td class="center">72.00</td><td class="center">72.00</td>
+          <td class="center">May-2024</td><td class="center">Aug-2025</td>
+          <td>Mr. Shekhar Daga</td>
+          <td class="center">4.5</td><td class="center accent">~13.6%</td>
+        </tr>
+        <tr>
+          <td class="bold">Credit - Structured Income Portfolio Fund (C-SIP)</td>
+          <td class="center">50.00</td><td class="center">49.00</td>
+          <td class="center">Apr-2024</td><td class="center">Feb-2025</td>
+          <td>Mr. Amit Agarwal</td>
+          <td class="center">4.5</td><td class="center accent">~15.1%</td>
+        </tr>
+        <tr>
+          <td class="bold">Ascertis Credit SSTIF I – Scheme I</td>
+          <td class="center">50.00</td><td class="center">50.00</td>
+          <td class="center">Aug-2024</td><td class="center">Jan-2025</td>
+          <td>Mr. Sandeep Adukia</td>
+          <td class="center">3.5</td><td class="center accent">~15.5%</td>
+        </tr>
+        <tr>
+          <td class="bold">Neo Income Plus Fund</td>
+          <td class="center">50.00</td><td class="center">50.00</td>
+          <td class="center">May-2025</td><td class="center">Jun-2025</td>
+          <td>Mr. Ashutosh Ojha</td>
+          <td class="center">4.0</td><td class="center accent">~14.0%</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Total</td>
+          <td class="center">272.00</td>
+          <td class="center">271.00</td>
+          <td colspan="6"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Expected gross yield for the Scheme is ~15%.</strong> The estimated running gross yield of the Scheme as on March 31, 2026 is <strong style="color:var(--accent)">~14.9%</strong>.<sup>3</sup>
+  </div>
+
+  <div class="footnotes">
+    <sup>1</sup> From first closing &nbsp;|&nbsp; <sup>2</sup> As per Dezerv's calculation based on data received from underlying funds; Yield = underlying fund's YTM &nbsp;|&nbsp; <sup>3</sup> Weighted average basis<br>
+    <em>Disclaimer: The yield mentioned reflects the numbers communicated by the underlying funds, and there is no guarantee or assurance that the same would be achieved at the time of exit.</em>
+  </div>
+</section>
+
+<!-- ═══════════════════ FUND NAV ═══════════════════ -->
+<nav class="nav-pills">
+  <a class="nav-pill active" href="#kotak">Kotak</a>
+  <a class="nav-pill" href="#icici">ICICI Pru</a>
+  <a class="nav-pill" href="#edelweiss">Edelweiss C-SIP</a>
+  <a class="nav-pill" href="#ascertis">Ascertis</a>
+  <a class="nav-pill" href="#neo">Neo Income Plus</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FUND 1: KOTAK PRIVATE CREDIT FUND
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section page-break" id="kotak">
+  <div class="section-label">Fund 1 — Updated Q4FY26</div>
+  <div class="section-title">Kotak Private Credit Fund</div>
+  <div class="divider-accent"></div>
+
+  <div class="card card-accent">
+    <div class="fund-header">
+      <h3>Kotak Private Credit Fund</h3>
+      <div class="yield-badge"><span class="dot"></span> ~16.7% Gross Yield</div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="tm-name">Amit Jain</div>
+        <div class="tm-role">Partner</div>
+        <div class="tm-desc">19+ years establishing credit verticals: Infrastructure, structured finance, pharma, metals & mining. Ex- Kotak Mahindra Bank. NMIMS Mumbai, CFA, FRM.</div>
+      </div>
+      <div class="team-member">
+        <div class="tm-name">Anupam Iyer</div>
+        <div class="tm-role">Director</div>
+        <div class="tm-desc">17+ years in structured credit, corporate lending & investment banking. Ex- Piramal Finance, Kotak IB. IIM Bangalore, NIT Tiruchirappalli.</div>
+      </div>
+    </div>
+
+    <div class="fund-specs">
+      <div class="spec-item"><div class="spec-label">Capital Committed</div><div class="spec-value">~Rs. 1,751 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Capital Deployed</div><div class="spec-value">~Rs. 2,400 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Invested Assets</div><div class="spec-value">8 + 6 exited</div></div>
+      <div class="spec-item"><div class="spec-label">Gross Running Portfolio Yield</div><div class="spec-value">~16.7%</div></div>
+      <div class="spec-item"><div class="spec-label">Distribution Frequency</div><div class="spec-value">Monthly</div></div>
+    </div>
+  </div>
+
+  <!-- Kotak Asset Details -->
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset Name</th><th>Sector</th><th>End Use</th><th class="center">Invest. Date</th><th class="center">Amount (Cr)</th><th class="center">Tenor</th><th class="rationale-header">Rationale / Update</th></tr></thead>
+      <tbody>
+        <tr class="asset-row"><td class="bold">Karuna Ventures Private Limited</td><td>Promoter Holding Company</td><td>General Corporate Purposes</td><td class="center">Mar-25</td><td class="center">350</td><td class="center">3.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Promoter Holding Company with stakes in listed shares worth <span class="num">~Rs. 8,300 Cr</span> (OneSource Specialty Pharma <span class="num">~Rs. 5,000 Cr</span>, Strides Pharma Science <span class="num">~Rs. 2,450 Cr</span>, and Solara Active Pharma <span class="num">~Rs. 850 Cr</span>).</li><li>Security package comprises encumbrance over listed shares of the Group including Strides Pharma and OneSource Specialty Pharma.</li><li>Strides Pharma Science Market Capitalization: <span class="num">~Rs. 8,900 Cr</span> (March 2026).</li><li>OneSource Specialty Pharma Market Capitalization: <span class="num">~Rs. 16,675 Cr</span> (March 2026).</li><li>The Group has demonstrated strong execution, generating significant liquidity post the listing of OneSource, and has resized its debt and consolidated borrowings against listed shares.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Alaknanda Hydro Power Company Limited</td><td>Infrastructure</td><td>Debt Refinancing</td><td class="center">Apr-25</td><td class="center">250</td><td class="center">14.25 (Put April 2029)</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Owns and operates a 330 MW hydro power plant located over the Alaknanda river in Uttarakhand.</li><li>The plant has been operational since 2015 with a 20-year residual Power Purchase Agreement (PPA) with Uttar Pradesh Power Corporation Limited (UPPCL, rated CRISIL A+), with the possibility of extending for another 20 years.</li><li>Year-to-date December 2025 Revenue: <span class="num">~Rs. 741 Cr</span> (+<span class="num">4%</span> Year-on-Year); EBITDA: <span class="num">~Rs. 655 Cr</span> (+<span class="num">12%</span> Year-on-Year).</li><li>Plant Availability Factor (PAF) improved to <span class="num">67%</span> and Plant Load Factor (PLF) to <span class="num">62.7%</span> for year-to-date December 2025, with gross generation exceeding design expectations.</li><li>Capital repaid: <span class="num">~Rs. 8 Cr</span> along with redemption premium of <span class="num">~Rs. 8.17 Cr</span> in March 2026.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">TVS Mobility Group</td><td>Industrials</td><td>Debt Refinancing</td><td class="center">Feb-25</td><td class="center">250</td><td class="center">5.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Led by Mr. R Dinesh and family who run the logistics and mobility vertical of the TVS Group.</li><li>TVS Supply Chain Solutions: Q3FY26 Revenue <span class="num">~Rs. 2,716 Cr</span> (+<span class="num">11%</span> Year-on-Year); EBITDA <span class="num">~Rs. 206 Cr</span> (+<span class="num">36%</span> Year-on-Year).</li><li>Market Capitalization: <span class="num">~Rs. 4,200 Cr</span> (March 2026).</li><li>The Group has been actively monetizing assets and deleveraging its balance sheet — monetized two non-core real estate assets worth <span class="num">~Rs. 230 Cr</span>.</li><li>It is targeting further debt reduction and has identified assets worth <span class="num">~Rs. 150 Cr+</span> to be monetized in the medium term.</li><li>Security cover supported by pledged shares and mortgaged properties remains healthy.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Hella Infra Market Limited</td><td>Building Materials</td><td>General Corporate Purposes</td><td class="center">Aug 2023</td><td class="center">200</td><td class="center">4.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>One of India's largest suppliers of building and construction materials.</li><li>The Company has raised total equity of <span class="num">~Rs. 1,800 Cr</span> since December 2024, including <span class="num">~Rs. 300 Cr</span> during the last quarter.</li><li>The Company is in the process of refinancing existing debt of <span class="num">~Rs. 750 Cr</span> to <span class="num">~Rs. 1,000 Cr</span> with a long-dated repayment structure.</li><li>Confidential Draft Red Herring Prospectus (DRHP) filed with SEBI in September 2025.</li><li>Expected capital repayment of <span class="num">~Rs. 100 Cr</span> by September 2026.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Bilt Graphic Paper Products Limited</td><td>Paper Manufacturing</td><td>Debt Refinancing</td><td class="center">Jun-25</td><td class="center">150</td><td class="center">5.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The 3rd largest paper manufacturer in India, manufacturing coated and uncoated paper with a total capacity of ~6.1 lakh tonnes per annum across two units in Maharashtra.</li><li>Q3FY26 Revenue: <span class="num">~Rs. 918 Cr</span> (+<span class="num">3%</span> Year-on-Year); EBITDA: <span class="num">~Rs. 125 Cr</span> (+<span class="num">16%</span> Year-on-Year), with the industry seeing recovery in recent quarters.</li><li>Lenders have operational and management oversight; cash monitoring agency, technical advisor and legal/internal audit teams have been appointed.</li><li>Capital repaid: <span class="num">~Rs. 15 Cr</span>.</li><li>Kotak group along with other consortium lenders provided a refinance solution of <span class="num">~Rs. 3,097 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Trishashna Holdings and Investments Private Limited</td><td>Financial Services</td><td>Refinance of Borrowings</td><td class="center">Jun-24</td><td class="center">150</td><td class="center">4.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Holding Company of Satin Creditcare Network Limited (SCNL), a microfinance company.</li><li>The company has been actively prepaying its dues and has repaid principal of <span class="num">~Rs. 90 Cr</span> to date (~<span class="num">60%</span> of principal), including <span class="num">~Rs. 18 Cr</span> during Q4FY26.</li><li>Full exit is expected by Q2 FY27.</li><li>Scheduled principal repayment: <span class="num">30%</span> at end of 3rd year and <span class="num">70%</span> at end of 4th year from investment date.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Ansapack FC Private Limited</td><td>Packaging</td><td>Working Capital, Capex and Acquisition Financing</td><td class="center">Jul-25</td><td class="center">150</td><td class="center">2.75</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A paper packing company engaged in manufacturing folding cartons for the pharma, FMCG and personal care segments.</li><li>The Group (including subsidiaries Rich Printers and Webtech Printpack) recorded proforma Revenue of <span class="num">~Rs. 210 Cr</span> and EBITDA of <span class="num">~Rs. 38 Cr</span> in 9MFY26.</li><li>The Company has completed the acquisition of Webtech Printpack and is currently integrating the business into the larger Group platform.</li><li>Investment is secured primarily against pledge of shares of Ansa, its subsidiaries and the acquisition target entity.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Gayatri Hi-Tech Hotels Limited (Park Hyatt, Hyderabad)</td><td>Hospitality</td><td>Debt Refinancing</td><td class="center">Sep-25</td><td class="center">70</td><td class="center">7 (Put April 2028)</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Owns the Park Hyatt Hotel, a 250-bed business hotel cum service apartment complex in Hyderabad. 9MFY26 Revenue: <span class="num">~Rs. 127 Cr</span> (+<span class="num">7%</span> Year-on-Year); operational EBITDA: <span class="num">~Rs. 51 Cr</span> (+<span class="num">7%</span> Year-on-Year).</li><li>Co-invested alongside Kotak Bank, providing a blended financing solution of <span class="num">~Rs. 330 Cr</span> to refinance the entire debt.</li><li>Investment structured with comprehensive control mechanisms, including escrow of hotel cashflows, to ensure lender oversight on management and operations.</li></ul></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details open style="margin-bottom:16px">
+    <summary style="cursor:pointer;font-size:11px;font-weight:600;color:var(--muted-steel);padding:8px 0;">▸ View 6 Earlier Exits (Q3FY26, Q4FY25 & Q1FY26)</summary>
+    <div class="table-wrap" style="margin-top:8px">
+      <table>
+        <thead><tr><th>Asset</th><th>Sector</th><th class="center">Amount (Cr)</th><th class="center">Exit Period</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Tenshi Pharmaceuticals Private Limited</td><td>Pharmaceuticals</td><td class="center">150</td><td class="center">Q3FY26</td><td>Funds redeployed into Karuna Ventures Private Limited</td></tr>
+          <tr><td>Karuna Ventures (Tranche 1)</td><td>Industrials</td><td class="center">30</td><td class="center">Q1FY26</td><td>Funds redeployed with the Group</td></tr>
+          <tr><td>RattanIndia Power Limited</td><td>Power Generation</td><td class="center">150</td><td class="center">Q1FY26</td><td>Exit as per the repayment schedule</td></tr>
+          <tr><td>GMR Infra Build Private Limited</td><td>Energy</td><td class="center">250</td><td class="center">Q4FY25</td><td>Exit via prepayment due to investment from a global investor</td></tr>
+          <tr><td>Resulticks Digitals India Private Limited</td><td>IT Products</td><td class="center">200</td><td class="center">Q4FY25</td><td>Exit via prepayment by Company through fund-raise from 2 funds</td></tr>
+          <tr><td>Strides Pharma Science Limited</td><td>Pharmaceuticals</td><td class="center">50</td><td class="center">Q4FY25</td><td>Full exit via cashflows as per schedule</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="callout" style="margin-bottom:12px"><strong>Key Q4 highlight:</strong> The fund is now focused on harvesting investments and intends no further capital recycling. Total distributions to investors stand at ~Rs. 529 Cr (~Rs. 245 Cr towards capital and ~Rs. 284 Cr towards interest income). Total capital repaid across portfolio: ~Rs. 943 Cr.</div>
+  <div class="disclaimer-box">Gross running IRR mentioned on the page is as per the communication by the underlying Fund, and there is no guarantee or assurance that the same would be achieved at the time of exit. The yield would vary based on various market factors and adherence to the contractual obligation of the investment by the Parties.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FUND 2: ICICI PRUDENTIAL CCOF – AIF II
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section page-break" id="icici">
+  <div class="section-label">Fund 2 — Updated Q4FY26</div>
+  <div class="section-title">ICICI Prudential Corporate Credit Opportunities Fund – AIF II</div>
+  <div class="divider-accent"></div>
+
+  <div class="card card-accent">
+    <div class="fund-header">
+      <h3>ICICI Prudential CCOF – AIF II</h3>
+      <div class="yield-badge"><span class="dot"></span> ~13.56% Gross Yield</div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-member"><div class="tm-name">Shekhar Daga</div><div class="tm-role">Head – Private Capital</div><div class="tm-desc">25+ years in structured finance, PE, special situations, distressed debt. Ex- Aion Capital, ICICI Bank. CA (Rank-holder).</div></div>
+      <div class="team-member"><div class="tm-name">Jagan Appasamy</div><div class="tm-role">Sr. Fund Manager</div><div class="tm-desc">17 years in Credit Funds, Fixed Income, Risk Mgmt. Ex- IDFC Bank, L&T Finance. IIM Kozhikode, CFA, FRM.</div></div>
+      <div class="team-member"><div class="tm-name">Paresh Mali</div><div class="tm-role">Sr. Fund Manager</div><div class="tm-desc">17 years in finance, banking & structured credit. Ex- ICICI Bank, L&T. IIM Kozhikode.</div></div>
+      <div class="team-member"><div class="tm-name">Piyush Chande</div><div class="tm-role">Sr. Fund Manager</div><div class="tm-desc">19 years in structured & distressed credit, IB. Ex- Aditya Birla Capital – Varde JV, ILFS. MBA SP Jain.</div></div>
+    </div>
+
+    <div class="fund-specs">
+      <div class="spec-item"><div class="spec-label">Capital Committed</div><div class="spec-value">~Rs. 3,229 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Capital Deployed*</div><div class="spec-value">~Rs. 3,895 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Invested Assets</div><div class="spec-value">23 + 3 exited</div></div>
+      <div class="spec-item"><div class="spec-label">Gross Running Portfolio Yield</div><div class="spec-value">~13.95%</div></div>
+      <div class="spec-item"><div class="spec-label">Distribution Frequency</div><div class="spec-value">Monthly</div></div>
+    </div>
+    <div class="footnotes">*Cumulative investment amount of all investments</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset Name</th><th>Sector</th><th>End Use</th><th class="center">Date</th><th class="center">Amount (INR Cr)</th><th class="center">Tenor (Years)</th><th class="rationale-header">Investment Rationale / Business Update</th></tr></thead>
+      <tbody>
+        <tr class="asset-row" style="background:rgba(102,171,132,0.06)"><td class="bold">Agilemed Investments Private Limited <span class="badge-new">New Q4</span></td><td>Healthcare</td><td>Debt Refinancing</td><td class="center">Feb-26</td><td class="center">164.08</td><td class="center">1.5</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The underlying company Medplus Health Services is the 2nd largest organized retail pharmacy chain in India, having scaled from 48 stores in 2007 to approximately 5,100 stores.</li><li>Revenue Compound Annual Growth Rate (CAGR) of ~<span class="num">16.5%</span> over the past 5 years.</li><li>Market Capitalization: ~Rs. 10,000+ Cr (March 2026).</li><li>Security includes pledge over Medplus shares, issuer shares, and personal guarantee of promoters.</li></ul></div></td></tr>
+        <tr class="asset-row" style="background:rgba(102,171,132,0.06)"><td class="bold">TVS Emerald Limited <span class="badge-new">New Q4</span></td><td>Real Estate Developers</td><td>Capex Financing</td><td class="center">Jan-26</td><td class="center">75</td><td class="center">2.20</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The real estate arm of the Venu Srinivasan (VS) Trust, engaged in developing residential apartments, villas and plots in Chennai and Bangalore.</li><li>TVS Emerald has successfully completed and delivered 5.7 million square feet of residential developments and has a credit rating of A+ by CRISIL (December 2025).</li><li>VS Trust also holds approximately <span class="num">67%</span> stake in TVS Holdings, a listed company with a Market Capitalization of <span class="num">~Rs. 28,300 Cr+</span> (March 2026).</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Pinnacle Industries Limited and Pinnacle Mobility Solutions Limited</td><td>Auto Component and Automobile</td><td>Debt Refinancing and Capex Financing</td><td class="center">Sep-25</td><td class="center">200</td><td class="center">2.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Pinnacle Industries Limited (PIL) manufactures automotive seating systems and non-electronic, non-mechanical auto components for commercial vehicle manufacturers, with steady-state EBITDA (Earnings Before Interest, Tax, Depreciation and Amortization) of ~Rs. 60–70 Cr annually.</li><li>Pinnacle Mobility Solutions Limited (PMSL) focuses on manufacturing electric buses, small commercial vehicles (3-wheeler and 4-wheeler) and trucks under the brands 'eka' and 'Citea'.</li><li>The Group has partnerships with global investors including Temasek, Man Trucks (Germany), Fimi Group (Italy), Mitsui (Japan), VDL Groep (Netherlands) and Enam (India).</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">GMR Energy Limited</td><td>Energy</td><td>Debt Refinancing and General Corporate Purposes</td><td class="center">Aug-25</td><td class="center">325</td><td class="center">5.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A diversified infrastructure conglomerate with businesses across energy, transportation and urban infrastructure.</li><li>Thermal assets are housed under GMR Energy Limited.</li><li>The GMR promoter group holds assets valued at <span class="num">~Rs. 41,000 Cr+</span> (March 2026), of which approximately <span class="num">85%</span> are in listed equities.</li><li>Outstanding amount: <span class="num">~Rs. 180 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Coromandel Beach Properties Private Limited</td><td>Hospitality</td><td>General Corporate Purposes</td><td class="center">Sep-25</td><td class="center">35</td><td class="center">2.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Entity promoted by Mr. Pramod Ranjan, who serves as the Managing Director and Chief Executive Officer of Oriental Hotels Limited (Market Capitalization: <span class="num">~Rs. 1,500 Cr</span>, Mar 2026).</li><li>The entity holds a <span class="num">50%</span> stake in Kaveri Retreats & Resorts Private Limited, which owns and operates the Taj Madikeri Resort & Spa, Coorg — a luxury property spread across approximately 180 acres.</li><li>Aggregate security cover of <span class="num">~4.0x</span> of investment amount.</li><li>Total issue size: <span class="num">~Rs. 50 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">NDR Smart Spaces Private Limited <span class="badge-new">Updated</span></td><td>Logistics and Warehousing</td><td>Capex Financing</td><td class="center">Jul-25 to Jan-26</td><td class="center">300</td><td class="center">2.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A group with over 60 years of experience in providing warehousing, cargo handling and third-party logistics services.</li><li>The Group has partnerships with marquee investors including Warburg Pincus and International Finance Corporation (IFC).</li><li>Corporate guarantee from NDR Warehousing Private Limited (rated AA/Stable by India Ratings, Feb 2025) and personal guarantee from the promoter.</li><li>Investment amount increased with additional January 2026 tranche.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Arihant Foundations and Housing Limited <span class="badge-new">Updated</span></td><td>Real Estate Developers</td><td>Debt Refinancing and Growth Capex</td><td class="center">Sep-25, Jan-26</td><td class="center">100</td><td class="center">2.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>One of Chennai's established real estate developers, with a legacy of approximately 40 years and a Market Capitalization of <span class="num">~Rs. 1,000 Cr</span> (March 2026).</li><li>The group's ongoing and planned developments have a combined Gross Development Value (GDV) of <span class="num">~Rs. 6,400 Cr</span> (December 2025), offering visibility on future cash flows.</li><li>Collateral cover of <span class="num">~1.5x</span> in the form of charge over land, charge over cash flows and personal guarantee of promoters.</li><li>Outstanding amount: <span class="num">~Rs. 96.57 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Vinmir Resources Private Limited and Invenire Energy Private Limited</td><td>Mining, Oil and Gas</td><td>General Corporate Purposes</td><td class="center">Apr-25, Jun-25</td><td class="center">250</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The flagship company, Go Fashion (India) Limited, owns and operates approximately 810 women apparel outlets in 187 cities across India.</li><li>Market Capitalization: <span class="num">~Rs. 1,350 Cr</span> (March 2026) and rated A+/Stable by CRISIL (November 2025).</li><li>The group holds total assets of <span class="num">~Rs. 2,300 Cr</span> across listed equity, warehousing, oil and gas, and land parcels.</li><li>Transaction backed by guarantees of promoters and trusts owning <span class="num">52.78%</span> stake in Go Fashion (India) Limited.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Magnum Elastomers Private Limited <span class="badge-new">Updated</span></td><td>Auto Components Manufacturing</td><td>General Corporate Purposes</td><td class="center">Apr-25 to Feb-26</td><td class="center">120</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Promoter group of "Sujan Group" with approximately 50 years of experience in manufacturing automotive components for Original Equipment Manufacturers (OEMs).</li><li>Key customers include Honda, TVS, BMW, Ford, Suzuki, Mahindra, Tata, and Rolls Royce.</li><li>Transaction is backed by corporate guarantees from the two main operating entities in the Sujan Group, having a consolidated EBITDA of <span class="num">~Rs. 95 Cr</span> in FY25.</li><li>Investment amount increased with additional January and February 2026 tranches.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Artistery House Private Limited</td><td>Real Estate Developers</td><td>Debt Refinancing</td><td class="center">Oct-24, Jan-25, Feb-25</td><td class="center">160</td><td class="center">3.33</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Part of the Kolkata-based Apeejay Surrendra Group with consolidated asset value worth <span class="num">~Rs. 2,700 Cr+</span> across multiple businesses.</li><li>Corporate guarantee of Holding Company Great Eastern Stores Private Limited ("GESPL"), which holds stake in Apeejay Surrendra Park Hotels worth <span class="num">~Rs. 500 Cr+</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Millennia Realtors Private Limited</td><td>Real Estate</td><td>Acquisition Financing</td><td class="center">Mar-25, May-25</td><td class="center">250</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Holding company of the RMZ Group, one of the leading players in commercial real estate.</li><li>Estimated consolidated Net Asset Value (NAV) of <span class="num">~Rs. 7,400 Cr+</span> as of March 2026.</li><li>The Non-Convertible Debentures (NCDs) are rated A+ by ICRA (March 2026).</li><li>Funds used in acquiring <span class="num">50%</span> stake in Mumbai and Chennai data centre from COLT Data Centre Services.</li><li>Outstanding amount: <span class="num">~Rs. 225 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">T.S. Rajam Rubbers Private Limited</td><td>Supply Chain</td><td>Debt Refinancing</td><td class="center">Feb-25</td><td class="center">204</td><td class="center">5.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Established Group (TVS R. Dinesh Group) with multiple businesses and net asset value of <span class="num">~Rs. 4,800 Cr+</span> (March 2026).</li><li>Underlying business TVS Supply Chain Solutions is a listed entity with Market Capitalization of <span class="num">~Rs. 4,000 Cr</span> (March 2026).</li><li>Corporate Guarantee of TVS Mobility (rated AA-).</li><li>Outstanding amount: <span class="num">~Rs. 165 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">RV Consulting Services Private Limited</td><td>Engineering and Consulting Services</td><td>Debt Refinancing and General Corporate Purposes</td><td class="center">Jan-25, Dec-25</td><td class="center">200</td><td class="center">3.00 / 2.10</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Promoter group entity of Sagar Cements Limited, holding <span class="num">9.24%</span> stake translating to a value of <span class="num">~Rs. 190 Cr</span>.</li><li>The Group also carries out operations through Andhra Cements Limited with Market Capitalization of <span class="num">~Rs. 400 Cr+</span> (March 2026).</li><li>NCDs secured with a <span class="num">2.0x</span> cover — approximately <span class="num">1.0x</span> via share pledge and approximately <span class="num">1.0x</span> via fixed assets and personal guarantee of promoters.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Pacifica (India) Projects</td><td>Real Estate</td><td>Capex Financing</td><td class="center">Jan-25, Nov-25</td><td class="center">100</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Part of the Pacifica Group with an experience of 20+ years, having completed more than 7 million square feet of commercial and residential portfolio.</li><li>NCDs are secured by mortgage of land parcel valued at <span class="num">~Rs. 310 Cr</span> and guarantee from E-lights, an entity holding Pacifica Tech Park, a commercial property generating annual gross rental of <span class="num">~Rs. 40 Cr+</span>.</li><li>Outstanding amount: <span class="num">~Rs. 93.77 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Shriram Value Services Limited</td><td>Information Technology</td><td>Debt Refinancing</td><td class="center">Mar-24, May-24, Jun-24</td><td class="center">~149.39</td><td class="center">4.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Steady annual cashflows of ~Rs. 600–700 Cr to the issuer in the form of brand fees and dividends.</li><li>Shriram Finance is a key group entity with Market Capitalization of <span class="num">~Rs. 1.65 lakh Cr</span> (March 2026), where the issuer holds <span class="num">7%</span>+ stake.</li><li>Listed shares worth <span class="num">~Rs. 41,000 Cr+</span> owned together by the issuer and Corporate Guarantor (March 2026).</li><li>Outstanding amount: <span class="num">~Rs. 66.66 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Gold Plus Glass Industry Limited</td><td>Industrials</td><td>Debt Refinancing and Capex Financing</td><td class="center">Jun-24, Sep-25</td><td class="center">200</td><td class="center">3.33 / 2.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The 2nd largest float glass manufacturer in India.</li><li>The company has expanded its glass manufacturing capacity from 1,200 tonnes per day to 3,150 tonnes per day.</li><li>FY25 Revenue: <span class="num">~Rs. 2,500 Cr+</span>; EBITDA: <span class="num">~Rs. 250 Cr+</span>.</li><li>Outstanding amount: <span class="num">~Rs. 100 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Emerald Haven Residences Private Limited</td><td>Real Estate Developers</td><td>Capex Financing</td><td class="center">Dec-24</td><td class="center">80</td><td class="center">3.25</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>Both entities are subsidiaries of TVS Emerald Limited, the real estate arm of the Venu Srinivasan (VS) Trust, engaged in developing residential apartments, villas and plots in Chennai and Bangalore.</li><li>TVS Emerald has successfully completed and delivered 5.7 million square feet of residential developments and has a credit rating of A+ by CRISIL (December 2025).</li><li>VS Trust also holds approximately <strong>67%</strong> stake in TVS Holdings, a listed company with Market Capitalization of ~Rs.</li><li>28,300 Cr+ (March 2026).</li></ul></td></tr>
+        <tr><td class="bold">Emerald Haven Builders Private Limited</td><td>Real Estate Developers</td><td>Capex Financing</td><td class="center">Dec-24, Jun-25</td><td class="center">170</td><td class="center">2.75 / 3.25</td></tr>
+        <tr class="asset-row"><td class="bold">Ramamandiram Agricultural Estate Private Limited</td><td>Agriculture</td><td>General Corporate Purposes</td><td class="center">Oct-24, Nov-24, Feb-26</td><td class="center">234</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Promoter Group holding company of Ramco Group, a diversified conglomerate existing for over six decades.</li><li>Ramco Group's effective stake in the four listed entities (The Ramco Cements Limited, Ramco Industries Limited, Rajapalayam Mills Limited, and Ramco Systems Limited) is worth <span class="num">~Rs. 6,700 Cr+</span> (March 2026).</li><li>Outstanding amount: <span class="num">~Rs. 143.37 Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Sanmar Matrix Metals Limited</td><td>Metals and Mining</td><td>Debt Refinancing</td><td class="center">Aug-24, Nov-25</td><td class="center">300</td><td class="center">3.50 / 2.20</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Part of the Chennai-based Sanmar Group, engaged in the chemicals, engineering and shipping business.</li><li>The company is engaged in the casting business, having two foundries with a combined capacity of approximately 29,100 Metric Tonnes Per Annum (MTPA).</li><li>The Group maintains an unencumbered approximately <span class="num">55%</span> stake in Chemplast with Market Capitalization of <span class="num">~Rs. 4,100 Cr+</span> (March 2026).</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Keystone Realtors Limited <span class="badge-new">Updated</span></td><td>Real Estate Developers</td><td>Capex Financing</td><td class="center">Oct-24, Dec-25, Mar-26</td><td class="center">50</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Established in 1996, Keystone Realtors Limited is a flagship entity of the Rustomjee Group of builders.</li><li>The company is a listed entity with Market Capitalization of <span class="num">~Rs. 4,700 Cr+</span> (March 2026) and rated A+/Stable by ICRA (December 2025).</li><li>Gross debt-to-equity ratio of <span class="num">~0.22x</span> (December 2025).</li><li>Total commitment amount: <span class="num">~Rs. 135 Cr</span>.</li><li>Investment amount increased with additional March 2026 tranche.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Infrastructure Logistics Private Limited</td><td>Infrastructure and Logistics</td><td>Capex Financing</td><td class="center">Jul-24</td><td class="center">30</td><td class="center">3.33</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Part of the Fomento Group established in 1957, with a net worth of <span class="num">~Rs. 5,700 Cr</span> as on FY24.</li><li>The Group has multiple revenue streams from businesses including mining, hospitality and joint ventures in metallic alloys and hydro power.</li><li>Corporate Guarantee from Fomento Resources as security cover.</li></ul></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details open style="margin-bottom:16px">
+    <summary style="cursor:pointer;font-size:11px;font-weight:600;color:var(--muted-steel);padding:8px 0;">▸ Exited Investments (3)</summary>
+    <div class="table-wrap" style="margin-top:8px">
+      <table>
+        <thead><tr><th>Asset</th><th>Sector</th><th class="center">Amount (INR Cr)</th><th class="center">Exit</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr style="background:rgba(181,90,61,0.04)"><td>Infrastructure Logistics Private Limited <span class="badge-exit">New Exit Q4</span></td><td>Infrastructure and Logistics</td><td class="center">30</td><td class="center">Feb-26</td><td>Fully exited post refinancing</td></tr>
+          <tr><td>T.S. Rajam Rubbers Private Limited (Tranche 1)</td><td>Supply Chain</td><td class="center">~47</td><td class="center">Feb-25</td><td>Fully exited post refinancing</td></tr>
+          <tr><td>GMR Infra Projects Private Limited</td><td>Infrastructure</td><td class="center">150</td><td class="center">Jan-25</td><td>Pre-payment due to an external investor refinancing the entire debt</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="disclaimer-box">Gross running fund yield mentioned on the page is the current Yield to Maturity (YTM) as communicated by the underlying Fund, and there is no guarantee or assurance that the same would be achieved at the time of exit. The yield would vary based on various market factors and adherence to the contractual obligation of the investment by the Parties. *Cumulative investment amount of all investments.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FUND 3: EDELWEISS C-SIP
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section page-break" id="edelweiss">
+  <div class="section-label">Fund 3 — Updated Q4FY26</div>
+  <div class="section-title">Edelweiss' Credit – Structured Income Portfolio Fund</div>
+  <div class="divider-accent"></div>
+
+  <div class="card card-accent">
+    <div class="fund-header">
+      <h3>C-SIP Fund (Edelweiss)</h3>
+      <div class="yield-badge"><span class="dot"></span> ~15.1% Gross Yield</div>
+    </div>
+    <div class="team-grid">
+      <div class="team-member"><div class="tm-name">Amit Agarwal</div><div class="tm-role">CEO</div><div class="tm-desc">21+ years in stressed assets, origination, structuring, turnaround & ARC. Ex-PwC, ARCIL. CA.</div></div>
+      <div class="team-member"><div class="tm-name">Ankur Kedia</div><div class="tm-role">Investment Director</div><div class="tm-desc">18 years in corporate credit investing, resolution & capital raising. Ex-PwC, EY, Yes Bank.</div></div>
+      <div class="team-member"><div class="tm-name">Rishab Saraogi</div><div class="tm-role">Principal</div><div class="tm-desc">14 years in corporate lending, due diligence, deal sourcing. Ex-ICICI Bank, Kotak Mahindra.</div></div>
+    </div>
+    <div class="fund-specs">
+      <div class="spec-item"><div class="spec-label">Capital Committed</div><div class="spec-value">~Rs. 851 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Capital Deployed</div><div class="spec-value">~Rs. 725 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Invested Assets</div><div class="spec-value">5 + 1 exited</div></div>
+      <div class="spec-item"><div class="spec-label">Gross Running Portfolio Yield</div><div class="spec-value">~15.1%</div></div>
+      <div class="spec-item"><div class="spec-label">Distribution Frequency</div><div class="spec-value">Monthly</div></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset Name</th><th>Sector</th><th>End Use</th><th class="center">Date</th><th class="center">Amount (INR Cr)</th><th class="center">Tenor (Years)</th><th class="rationale-header">Investment Rationale / Business Update</th></tr></thead>
+      <tbody>
+        <tr class="asset-row"><td class="bold">Matrix Pharma Private Limited</td><td>Pharmaceuticals</td><td>Acquisition Financing</td><td class="center">May-24, Feb-25</td><td class="center">145</td><td class="center">4.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Funds were used for the acquisition of Tianish Labs (Operating Company) for <span class="num">~Rs. 3,900 Cr</span> through a mix of debt and equity.</li><li>FY26 (Provisional) Revenue: <span class="num">~Rs. 4,935 Cr</span>; EBITDA (Earnings Before Interest, Tax, Depreciation and Amortization): <span class="num">~Rs. 1,017 Cr</span>.</li><li>Total debt outstanding: <span class="num">~Rs. 2,145 Cr</span> (March 2026) against expected EBITDA, translating to a Debt-to-EBITDA ratio of <span class="num">~2.1x</span>.</li><li>Credit rating re-affirmed at AA- by CRISIL.</li><li>The merger of the Issuer (Matrix) and Operating Company (Tianish) is complete, with entire debt now consolidated in the Operating Company.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Deepak Fasteners Limited</td><td>Industrial Fasteners</td><td>Debt Refinancing and Additional Working Capital</td><td class="center">Nov-24, Feb-25</td><td class="center">145</td><td class="center">3.80</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The 2nd largest manufacturer of industrial fasteners in India, with high brand recall and preference in the dealer network and Original Equipment Manufacturers (OEMs) due to quality products and Stock Keeping Unit (SKU) range.</li><li>FY26 (Provisional) EBITDA: <span class="num">~Rs. 141 Cr</span> (+<span class="num">24%</span> Year-on-Year growth).</li><li>Total debt: <span class="num">~Rs. 271 Cr</span>; Debt-to-EBITDA ratio: <span class="num">~1.9x</span>.</li><li>Security cover with charge over hard collateral of <span class="num">~Rs. 600 Cr</span> (cover of <span class="num">1.97x</span>) and pledge over <span class="num">56.4%</span> stake.</li><li>The Company's credit rating has been upgraded by 4 notches since investment (from B+ to BBB-).</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Shah Business Ventures Private Limited</td><td>Consumer Retail</td><td>Acquisition Finance</td><td class="center">Apr-25</td><td class="center">100</td><td class="center">4.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A reputed business group with <span class="num">~Rs. 1,500 Cr</span> of assets and net debt of <span class="num">~Rs. 100 Cr</span>.</li><li>The funds were used for acquisition of <span class="num">51%</span> stake by existing promoters in Venus Data Products (the Target), which is the 4th largest retailer of Apple Products in India and the largest in Gujarat.</li><li>Target FY26 (Provisional) EBITDA: <span class="num">~Rs. 62 Cr</span> (+<span class="num">32.5%</span> Year-on-Year).</li><li>Target total debt as on March 2026: <span class="num">~Rs. 26 Cr</span> (entirely working capital).</li><li>Security includes mortgage over land worth <span class="num">~Rs. 150 Cr</span> and corporate guarantee / 2nd charge over Target assets.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">GMR Energy Limited</td><td>Power</td><td>Intergroup Lending and Investment in Smart Meters Business</td><td class="center">Aug-25</td><td class="center">100</td><td class="center">5.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A holding company which owns 2 operational thermal power plants of 1.65 GW and a 25 MW solar power plant.</li><li>Combined equity value of the 2 power plants: <span class="num">~Rs. 4,500 Cr</span>; EBITDA: <span class="num">~Rs. 1,400 Cr</span>.</li><li>GMR Kamalanga Energy Limited (GKEL) concluded the Haryana coal cost matter in the Supreme Court and received <span class="num">~Rs. 1,084 Cr</span>.</li><li>GKEL has also refinanced its term loan at <span class="num">9.5%</span> with the facility increased to <span class="num">~Rs. 2,700 Cr</span>.</li><li><span class="num">~Rs. 1,000 Cr</span> is expected to flow to GMR Energy Limited, of which <span class="num">~Rs. 400 Cr</span> is earmarked for Non-Convertible Debenture (NCD) holders post completion of the GMR Warora Energy Limited (GWEL) refinancing.</li><li>Promoter group's combined Market Capitalization: <span class="num">~Rs. 1.2 lakh Cr</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Omsairam Steel and Alloys Private Limited</td><td>Iron and Steel</td><td>Acquisition Finance</td><td class="center">Sep-25</td><td class="center">120</td><td class="center">3.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The Issuer operates a semi-integrated Thermo-Mechanically Treated (TMT) steel plant with a capacity of 5 lakh Tonnes Per Annum (TPA) along with a captive power plant of 40 MW and fuel linkage.</li><li>The company is one of the most cost-efficient manufacturers in the region on account of backward integrations.</li><li>Experienced promoters with more than 4 decades of experience in steel trading and manufacturing.</li><li>Externally rated A- with existing lenders such as HDFC Bank, Axis Bank, Bajaj Finance, Union Bank of India (UBI) and Punjab National Bank (PNB). 9MFY26 (Provisional) EBITDA: <span class="num">~Rs. 125 Cr</span>.</li><li>Total fund-based debt: <span class="num">~Rs. 665 Cr</span> (March 2026).</li></ul></div></td></tr>
+        <tr class="asset-row" style="background:var(--soft-blush)"><td class="bold">Jayaswal Neco Industries Limited <span class="badge-exit">Exited December 2025</span></td><td>Metals</td><td>Debt Refinancing</td><td class="center">Feb-24, Jul-24</td><td class="center">110</td><td class="center">—</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>Total payment received: <strong>~Rs. 138 Cr</strong> (principal + interest), resulting in a <strong style="color:var(--growth)">Realized Internal Rate of Return (IRR) of ~19.0%</strong>.</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="disclaimer-box">Gross running yield mentioned on the page is the current Yield to Maturity (YTM) as communicated by the underlying Fund, and there is no guarantee or assurance that the same would be achieved at the time of exit. The yield would vary based on various market factors and adherence to the contractual obligation of the investment by the Parties.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FUND 4: ASCERTIS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section page-break" id="ascertis">
+  <div class="section-label">Fund 4 — Updated Q4FY26</div>
+  <div class="section-title">Ascertis Credit Select Short Term Income Fund I – Scheme I</div>
+  <div class="divider-accent"></div>
+
+  <div class="card card-accent">
+    <div class="fund-header">
+      <h3>Ascertis Credit SSTIF I</h3>
+      <div class="yield-badge"><span class="dot"></span> ~15.5% Gross Yield</div>
+    </div>
+    <div class="team-grid">
+      <div class="team-member"><div class="tm-name">Kanchan Jain</div><div class="tm-role">Head of Ascertis Credit Group</div><div class="tm-desc">32+ years across financial markets in Europe & Asia — deal origination, structuring, underwriting, portfolio & risk, and fund raising. Ex- Religare, HSBC, Barclays, ICICI Bank. IIM Calcutta, VNIT.</div></div>
+      <div class="team-member"><div class="tm-name">Sandeep Adukia</div><div class="tm-role">Senior Managing Partner</div><div class="tm-desc">32+ years across wholesale lending, retail lending and institutional brokerage. Ex- Religare, OHM Group, Citibank, HDFC Bank. Mumbai University, HR College.</div></div>
+      <div class="team-member"><div class="tm-name">Anupam Goenka</div><div class="tm-role">Managing Partner</div><div class="tm-desc">23+ years across proprietary investments, structured finance, investment banking and consulting. Ex- Religare, Deutsche Bank, J.P. Morgan. Xavier Institute of Management, ICAI, SRCC.</div></div>
+    </div>
+    <div class="fund-specs">
+      <div class="spec-item"><div class="spec-label">Capital Committed</div><div class="spec-value">Rs. 945 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Capital Deployed</div><div class="spec-value">~Rs. 1,009 Cr*</div></div>
+      <div class="spec-item"><div class="spec-label">Invested Assets</div><div class="spec-value">10 + 1 exited</div></div>
+      <div class="spec-item"><div class="spec-label">Gross Running Portfolio Yield</div><div class="spec-value">~15.5%</div></div>
+      <div class="spec-item"><div class="spec-label">Distribution Frequency</div><div class="spec-value">Quarterly</div></div>
+    </div>
+    <div class="footnotes">*Deployed capital denotes gross debt issued, without adjustment for upfront fee deductions</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset Name</th><th>Sector</th><th>End Use</th><th class="center">Date</th><th class="center">Amount (Cr)</th><th class="center">Tenor</th><th class="rationale-header">Investment Rationale / Business Update</th></tr></thead>
+      <tbody>
+        <tr class="asset-row" style="background:rgba(102,171,132,0.06)"><td class="bold">Hella Infra Market Limited <span class="badge-new">New Q4</span></td><td>Construction Materials</td><td>Debt Refinancing</td><td class="center">Feb-26</td><td class="center">150</td><td class="center">2.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>One of India's largest suppliers of building and construction materials, with a presence across 15+ product categories encompassing the full construction lifecycle — structural products, finishing products, and lifestyle products.</li><li>FY26 (Provisional)<sup>1</sup> Revenue: <span class="num">~Rs. 19,718 Cr</span>; EBITDA: <span class="num">~Rs. 1,771 Cr</span>; Debt-to-EBITDA: <span class="num">~3.1x</span>.</li><li>Security cover of <span class="num">~2.0x</span>. <strong>New investment made in Q4FY26.</strong></li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Shreetech Data Limited <span class="badge-new">Updated</span></td><td>Construction and Engineering</td><td>Growth Capital</td><td class="center">Jul-25</td><td class="center">115</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>25+ years of experience in electrical contracting and Mechanical, Electrical and Plumbing (MEP) projects.</li><li>LTM December 2025 Revenue: <span class="num">~Rs. 690 Cr</span><sup>1</sup>; EBITDA: <span class="num">~Rs. 120 Cr</span><sup>1</sup>; Debt-to-EBITDA: <span class="num">~1.8x</span><sup>1</sup>.</li><li>Security cover of <span class="num">~3.2x</span>.</li><li>Credit rating: CRISIL BBB+ (Stable). <em>Investment amount increased from <span class="num">Rs. 75 Cr</span> to <span class="num">Rs. 115 Cr</span> during the quarter.</em></li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Skyross Enterprises Private Limited</td><td>Diversified Support Services</td><td>Growth Capital</td><td class="center">Oct-25</td><td class="center">25</td><td class="center">2.10</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A leading player in providing modern cold storage solutions, undertaking long-term take-or-pay type contracts with marquee customers such as Pepsico and Agristo.</li><li>The company benefits from sticky annuity cashflows generated through long-term contracts spanning 9–10 years, supplemented by Lease Rental Discounting (LRD) proceeds. 9MFY26 Group Revenue: <span class="num">~Rs. 30 Cr</span><sup>1</sup>; Group EBITDA: <span class="num">~Rs. 16 Cr</span><sup>1</sup>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Whizdm Finance Private Limited</td><td>Consumer Finance</td><td>Growth Capital</td><td class="center">Nov-25</td><td class="center">126</td><td class="center">2.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A leading Non-Banking Financial Company (NBFC) and digital lending fintech engaged in providing unsecured personal loans to self-employed and salaried professionals.</li><li>December 2025 Combined Gross Assets Under Management (AUM): <span class="num">~Rs. 5,430 Cr</span><sup>1</sup>. 9MFY26 Interest Income: <span class="num">~Rs. 1,077 Cr</span><sup>1</sup>; Pre-Provision Operating Profit (PPOP): <span class="num">~Rs. 547 Cr</span><sup>1</sup>.</li><li>Credit rating upgraded to A- by India Ratings in August 2025.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Muthoot Fincorp Limited</td><td>Specialized Finance</td><td>Growth Capital</td><td class="center">Mar-25</td><td class="center">155</td><td class="center">2.60</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>The 3rd largest gold loan NBFC (Non-Banking Financial Company) in India with a total AUM of <span class="num">~Rs. 36,933 Cr</span><sup>1</sup> (December 2025).</li><li>LTM December 2025 Interest Income: <span class="num">~Rs. 6,566 Cr</span><sup>1</sup>; Pre-Provision Operating Profit (PPOP): <span class="num">~Rs. 2,109 Cr</span><sup>1</sup>.</li><li>LTM Credit Cost of ~<span class="num">0.5%</span>, reflecting low credit costs owing to the secured nature of gold loans.</li><li>Security cover of <span class="num">~1.0x</span> with <span class="num">~2.0x</span> cashflow cover.</li><li>Credit rating: CRISIL AA- with outlook revised to 'Positive'.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Navayuga Engineering Company Limited – II</td><td>Infrastructure</td><td>Growth and Working Capital</td><td class="center">Mar-25</td><td class="center">60</td><td class="center">2.10</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Part of the C.V.</li><li>Rao Group, an infrastructure conglomerate with a legacy of 35+ years and cumulative Engineering, Procurement and Construction (EPC) revenue exceeding <span class="num">Rs. 40,000 Cr</span> over the last decade.</li><li>LTM December 2025 Revenue: <span class="num">~Rs. 7,224 Cr</span><sup>1</sup>; EBITDA: <span class="num">~Rs. 1,002 Cr</span><sup>1</sup>; Debt-to-EBITDA: <span class="num">~2.4x</span><sup>1</sup>.</li><li>Security cover of <span class="num">~4.7x</span>.</li><li>Group owns real estate assets worth <span class="num">Rs. 5,000 Cr+</span>.</li><li>Outstanding order book of <span class="num">~Rs. 18,120 Cr</span> (December 2025).</li><li>CARE rating: A+ (Stable).</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">LOVR Institute of Medical Sciences Limited</td><td>Health Care Facilities</td><td>Acquisition Finance</td><td class="center">Feb-25</td><td class="center">140</td><td class="center">2.45</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Part of the Dr. Bhaskar Rao-led KIMS Hospital group, which has a legacy of 20+ years and ~4,000+ bed capacity across its network.</li><li>KIMS is a listed entity.</li><li>LTM December 2025 (KIMS) Revenue: <span class="num">~Rs. 3,648 Cr</span><sup>1</sup>; EBITDA: <span class="num">~Rs. 815 Cr</span><sup>1</sup>; Debt-to-EBITDA: <span class="num">~3.1x</span><sup>1</sup>.</li><li>Security cover of <span class="num">~4.1x</span>.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Mpokket Financial Services Private Limited</td><td>Consumer Finance</td><td>Growth Capital</td><td class="center">Feb-25</td><td class="center">105</td><td class="center">2.26</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>A lending fintech firm providing short-term loans to students and early salaried professionals.</li><li>December 2025 Gross Assets Under Management (AUM) of <span class="num">~Rs. 5,292 Cr</span><sup>1</sup>.</li><li>LTM December 2025 Interest Income: <span class="num">~Rs. 1,988 Cr</span><sup>1</sup>; Pre-Provision Operating Profit (PPOP): <span class="num">~Rs. 1,624 Cr</span><sup>1</sup>; Debt-to-Net Worth: <span class="num">~1.4x</span><sup>1</sup>.</li><li>Security cover of <span class="num">~1.4x</span>.</li><li>Credit rating upgraded to CRISIL BBB+ (Stable) in August 2025.</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">Corrtech Group</td><td>Construction and Engineering</td><td>Growth and Working Capital</td><td class="center">Sep-24</td><td class="center">65</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Mid-sized EPC (Engineering, Procurement and Construction) player with 20+ years of experience, specializing in constructing cross-country oil and gas pipelines.</li><li>LTM December 2025 Revenue: <span class="num">~Rs. 697 Cr</span><sup>1</sup>; EBITDA: <span class="num">~Rs. 86 Cr</span><sup>1</sup>; Debt-to-LTM EBITDA: <span class="num">~2.8x</span><sup>1</sup>.</li><li>Strong security cover of <span class="num">~7.8x</span>.</li><li>Outstanding order book of <span class="num">~Rs. 1,539 Cr</span> (December 2025).</li></ul></div></td></tr>
+        <tr class="asset-row"><td class="bold">DMW CNC Solutions India Private Limited</td><td>Manufacturing</td><td>Acquisition Financing and Growth Capital</td><td class="center">Jul-24</td><td class="center">30</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Manufactures niche and precision machined components for heavy industries.</li><li>LTM December 2025 Revenue: <span class="num">~Rs. 329 Cr</span><sup>1</sup>; EBITDA: <span class="num">~Rs. 71 Cr</span><sup>1</sup>; Debt-to-EBITDA: <span class="num">~4.8x</span><sup>1</sup>.</li><li>Security cover of <span class="num">~3.1x</span>.</li></ul></div></td></tr>
+        <tr class="asset-row" style="background:rgba(181,90,61,0.04)"><td class="bold">Navayuga Engineering Company Limited – I <span class="badge-exit">Exited March 2026</span></td><td>Infrastructure</td><td>Growth and Working Capital</td><td class="center">Jun-24</td><td class="center">38</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><div class="rationale"><ul><li>Part of the C.V. Rao Group (same group as Navayuga II above).</li><li>LTM December 2025 Revenue: <span class="num">~Rs. 7,224 Cr</span><sup>1</sup>; EBITDA: <span class="num">~Rs. 1,002 Cr</span><sup>1</sup>; Debt-to-EBITDA: <span class="num">~2.4x</span><sup>1</sup>.</li><li>Security cover of <span class="num">~4.7x</span>.</li><li>Outstanding order book of <span class="num">~Rs. 18,120 Cr</span> (December 2025).</li><li>CARE rating: A+ (Stable). <strong>Fully exited in March 2026.</strong></li></ul></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnotes" style="margin-top:8px;"><sup>1</sup> Provisional Financials</div>
+  <div class="disclaimer-box">Gross running yield mentioned is the current Yield to Maturity (YTM) communicated by the underlying Fund. There is no guarantee or assurance that the same would be achieved at exit. The yield would vary based on market factors and contractual obligations. Deployed capital denotes gross debt issued, without adjustment for upfront fee deductions.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FUND 5: NEO INCOME PLUS FUND
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section page-break" id="neo">
+  <div class="section-label">Fund 5 — Updated Q4FY26</div>
+  <div class="section-title">Neo Income Plus Fund</div>
+  <div class="divider-accent"></div>
+
+  <div class="card card-accent">
+    <div class="fund-header">
+      <h3>Neo Income Plus Fund</h3>
+      <div class="yield-badge"><span class="dot"></span> ~14.0% Gross Yield (Portfolio: ~15.7%)</div>
+    </div>
+    <div class="team-grid">
+      <div class="team-member"><div class="tm-name">Ashutosh Ojha</div><div class="tm-role">Managing Director</div><div class="tm-desc">20+ years in MF and performing credit fund across NBFCs, Infra, Promoter Holdco, Sub-Sovereign & Securitization. Ex- Edelweiss, Birla, Quant. IIM Lucknow, IIT Kanpur.</div></div>
+      <div class="team-member"><div class="tm-name">Raghvendra Bhatt</div><div class="tm-role">Vice President</div><div class="tm-desc">9+ years in wholesale credit banking, project finance, corporate credit & structured finance. Ex- Edelweiss, Kotak, HDFC. IIM Indore.</div></div>
+    </div>
+    <div class="fund-specs">
+      <div class="spec-item"><div class="spec-label">Capital Committed</div><div class="spec-value">~Rs. 931 Cr</div></div>
+      <div class="spec-item"><div class="spec-label">Capital Deployed</div><div class="spec-value">~Rs. 996 Cr (Gross)</div></div>
+      <div class="spec-item"><div class="spec-label">Invested Assets</div><div class="spec-value">11 + 3 exited</div></div>
+      <div class="spec-item"><div class="spec-label">Gross Running Portfolio Yield</div><div class="spec-value">~15.7%</div></div>
+      <div class="spec-item"><div class="spec-label">Distribution Frequency</div><div class="spec-value">Monthly</div></div>
+    </div>
+    <div class="callout">Pipeline: 1 deal of ~90 Cr is IC approved.</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset Name</th><th>Sector</th><th>End Use</th><th class="center">Date</th><th class="center">Amt (Cr)</th><th class="center">Tenor</th><th class="rationale-header">Rationale / Update</th></tr></thead>
+      <tbody>
+        <tr class="asset-row" style="background:rgba(102,171,132,0.06)"><td class="bold">Farmart Services Private Limited <span class="badge-new">New Q4</span></td><td>Agri-tech Platform</td><td>Pass-through Certificates</td><td class="center">Feb-26</td><td class="center">50</td><td class="center">1.5</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>A full-stack B2B agri-commodities platform incorporated in December 2015, acting as a middleman between suppliers and customers to help organize the widely unorganized agricultural market</li><li>Serves a marquee pool of customers including <strong>Adani Wilmar, Parle, Patanjali, and Britannia</strong>, among others</li><li>The company has raised ~Rs. 350 Cr of equity from marquee investors including General Catalyst and Matrix Partners</li><li>H1FY26 Revenue stood at <strong>~Rs. 1,304 Cr</strong> with a current monthly run rate of <strong>~Rs. 270 Cr+</strong>, and the company expects EBITDA breakeven in FY26</li><li>Raised <strong>USD 55 Mn</strong> in equity in February 2026, further strengthening the balance sheet</li><li><strong>New investment made in Q4FY26</strong></li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Bluestone Jewellery and Lifestyle Private Limited</td><td>Jewelry Retail</td><td>Working Capital</td><td class="center">Jul-Sep-Nov-24</td><td class="center">60<sup>1</sup></td><td class="center">1.92</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>One of the earliest ventures in online and then omnichannel jewellery, in business for 12+ years with a robust presence of <strong>323 stores</strong> as of Q3FY26 (up from 292 in Q1FY26)</li><li>H1FY26 Revenue: <strong>~Rs. 1,006 Cr</strong>; EBITDA: <strong>~Rs. 121 Cr</strong>; FY25 Net Debt-to-Equity: 0.67x</li><li>Successfully completed its IPO in August 2025, raising primary equity capital of <strong>~Rs. 820 Cr</strong>. Market Capitalization: <strong>~Rs. 10,647 Cr</strong> (October 2025)</li><li>Revenue growth is tracking at 27% Year-on-Year, with same-store sales growth of 12% Year-on-Year and a Repeat Revenue ratio of 57.8%</li><li>Repayment of <strong>~Rs. 45 Cr</strong> made as per schedule. <sup>1</sup>Outstanding amount: <strong>~Rs. 15 Cr</strong></li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Resilient Innovations Private Limited (BharatPe)</td><td>Financial Services</td><td>Growth and General Corporate Purposes</td><td class="center">Nov-24 to<br>Dec-25</td><td class="center">92.5</td><td class="center">2.0–3.0</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>A leading fintech platform with over 16 lakh devices deployed, approximately 24 lakh merchants onboarded, and a total Merchant Lending Assets Under Management (AUM) of <strong>~Rs. 3,500 Cr</strong></li><li>9MFY26 consolidated Net Worth: <strong>~Rs. 1,800 Cr</strong>; Revenue: <strong>~Rs. 1,447 Cr</strong>; Net Current Assets: <strong>~Rs. 1,408 Cr</strong></li><li>Total investments in the NBFC by the company have increased to <strong>~Rs. 950 Cr</strong> including equity investments and Inter-Corporate Deposits (ICDs)</li><li>Current debt outstanding stands at <strong>~Rs. 650 Cr</strong>. The NBFC subsidiary has received a credit rating of BBB+</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">SPY Agro Industries Limited</td><td>Manufacturing</td><td>Acquisition Financing</td><td class="center">Jan-25</td><td class="center">66.5</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>Holds one of the largest bottling licenses in Andhra Pradesh with supply contracts for companies like Radico Khaitan and Tilaknagar Industries, and has one of the largest market shares in the country</li><li>Also holds a contract for supply of Extra Neutral Alcohol with third parties such as Pernod Ricard for production in Meghalaya</li><li>9MFY26 Revenue: <strong>~Rs. 589 Cr</strong>; EBITDA: <strong>~Rs. 100 Cr</strong>; Debt-to-EBITDA: <strong>~1x</strong></li><li>The company has prepaid debt of <strong>~Rs. 140 Cr</strong> in Q4FY25, demonstrating strong deleveraging intent</li><li>Security cover of ~2x with corporate guarantee and personal guarantee of promoters</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Capacit'E Infraprojects Limited</td><td>EPC and Construction</td><td>Debt Refinancing</td><td class="center">Mar-25,<br>Dec-25</td><td class="center">58.1</td><td class="center">3.25</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>Incorporated in 2012, the borrower has delivered <strong>64+ million square feet</strong> of construction across residential, commercial and other institutional buildings</li><li>Q3FY26 Total Income: <strong>~Rs. 675 Cr</strong> (+15% Year-on-Year); 9MFY26 Revenue: <strong>~Rs. 1,911 Cr</strong>; EBITDA: <strong>~Rs. 342 Cr</strong>; Profit After Tax: <strong>~Rs. 148 Cr</strong></li><li>Order inflows during 9MFY26 stood at <strong>~Rs. 3,909 Cr</strong>, with highrise and super highrise projects constituting 92% of the total order book</li><li>The company's credit rating was upgraded from BBB- to BBB by India Ratings in August 2025</li><li>Security cover of <strong>>2.2x</strong> including personal guarantees of 3 promoters and pledge of 10 lakh listed shares</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Spandana Sphoorty Financial Limited</td><td>Financial Services</td><td>Growth and General Corporate Purposes</td><td class="center">May/Nov-25</td><td class="center">90</td><td class="center">1.08–2.5</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>A listed company engaged in the business of microfinance, providing small-value unsecured loans to low-income customers in semi-urban and rural areas</li><li>The company has undertaken a recent capital raise of <strong>~Rs. 400 Cr</strong> in Q2FY26, of which ~Rs. 200 Cr has been received in the first tranche</li><li>Capital Risk-Adequacy Ratio (CRAR) has improved to <strong>40%</strong>; AUM: <strong>~Rs. 3,526 Cr</strong>; Net NPA: <strong>0.9%</strong></li><li>Portfolio originated under new credit rules has a Net Collection Efficiency of <strong>99.3%</strong></li><li>The company maintained liquidity of <strong>~Rs. 1,553 Cr</strong> as on December 2025 to meet short- and medium-term needs. CARE credit rating: BBB+</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">MIRC Electronics Limited (ONIDA Brand)</td><td>Manufacturing</td><td>Working Capital and General Corporate Purposes</td><td class="center">Jul-25</td><td class="center">60</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>One of the oldest homegrown consumer durable electronics brands in India with a vintage of 40 years, manufacturing Television, Air Conditioner, Washing Machine and other home appliances</li><li>The promoter group has a net worth of <strong>~Rs. 4,000 Cr</strong> and has provided a Shortfall Undertaking as security</li><li>The company completed a rights issue of equity shares of <strong>~Rs. 50 Cr</strong> in August 2025 and a preferential issue of equity shares of <strong>~Rs. 150 Cr</strong> in September 2025</li><li>A recent IPO listing of a promoter group entity has generated liquidity of approximately <strong>~Rs. 450 Cr</strong></li><li>Security cover of <strong>3.1x</strong> with pari passu charge on all current, movable and immovable fixed assets of the company</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Rotomag Enertec Limited</td><td>Manufacturing</td><td>Acquisition Financing</td><td class="center">Aug-25</td><td class="center">90</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>One of the largest players participating in the Kusum scheme of the Government of India for manufacturing and installation of solar pumps, with over 30 years of vintage in manufacturing motors and pumps</li><li>9MFY26 Revenue: <strong>~Rs. 741 Cr</strong>; EBITDA: <strong>~Rs. 162 Cr</strong>; Profit After Tax: <strong>~Rs. 109 Cr</strong>; Net Debt: <strong>~Rs. 356 Cr</strong></li><li>FY25 Revenue: <strong>~Rs. 1,087 Cr</strong>; EBITDA: <strong>~Rs. 221 Cr</strong>; Profit After Tax: <strong>~Rs. 156 Cr</strong></li><li>The company has filed a Draft Red Herring Prospectus (DRHP) in September 2025 for <strong>~Rs. 500 Cr</strong> of primary equity raise</li><li>Security includes exclusive 20% share pledge by promoters and 49–51% share pledge of Target company being acquired</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Keertana Finserv Private Limited</td><td>Financial Services</td><td>Working Capital</td><td class="center">Jul-Aug-Dec-25</td><td class="center">90</td><td class="center">1.50</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>Primarily engaged in the business of providing gold loans in semi-urban and rural areas, with a total Assets Under Management (AUM) of <strong>~Rs. 3,258 Cr</strong></li><li>Group Loans (MFI) portfolio has been reduced from 42% of Total AUM to only 5%, while MFI disbursals have been completely stopped</li><li>9MFY26 Net Worth: <strong>~Rs. 771 Cr</strong>; Capital Risk-Adequacy Ratio (CRAR): <strong>~26.21%</strong>; Net NPA (as on December 2025): <strong>0.69%</strong></li><li>Security of 1.15x cover on standard loan receivables with Days Past Due (DPD) of zero. Credit rating: BBB+</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Pridhvi Asset Reconstruction and Securitisation Company Limited</td><td>Financial Services</td><td>Working Capital</td><td class="center">Jul-Aug-Dec-25</td><td class="center">91.75</td><td class="center">3.00</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>Engaged in the business of acquisition, resolution and reconstruction of delinquent assets, with Punjab National Bank (PNB) and UCO Bank holding 12% of the equity stake</li><li>The company is rated BBB+ by Infomerics and is well capitalized with a CRAR of <strong>~62%</strong> as on December 2025</li><li>FY25 Revenue: <strong>~Rs. 102 Cr</strong>; EBITDA: <strong>~Rs. 75 Cr</strong>; Profit After Tax: <strong>~Rs. 51 Cr</strong>; Debt-to-Equity: 0.69x</li><li>H1FY26 Revenue: <strong>~Rs. 85 Cr</strong>; EBITDA: <strong>~Rs. 57 Cr</strong>; Profit After Tax: <strong>~Rs. 40 Cr</strong></li><li>Expected future collections of <strong>~Rs. 521 Cr</strong> from existing portfolio. Personal guarantee from promoters</li></ul></td></tr>
+        <tr class="asset-row"><td class="bold">Nitesh Residency Hotels Private Limited (Ritz-Carlton, Bengaluru)</td><td>Hospitality</td><td>General Corporate Purposes and Refinancing</td><td class="center">Dec-25</td><td class="center">30</td><td class="center">1.5–3.0</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li>A prime luxury property in Bangalore, operating since 2013 with 270+ rooms under the Ritz-Carlton brand. With no upcoming supply in the next 2–3 years, Average Daily Rates (ADRs) and occupancies are expected to further improve</li><li>Current tracking 11-month CY2025 EBITDA stands at <strong>~Rs. 86 Cr</strong> (pre-rentals), with 11MFY26 Revenue of <strong>~Rs. 285 Cr</strong></li><li>Blackstone has acquired a majority stake in the company, providing institutional backing</li><li>Post-funding Enterprise Value (EV) of <strong>~Rs. 850 Cr</strong></li><li>Security includes charge over hotel building and leasehold rights, hypothecation over movable assets, and charge on escrow account</li></ul></td></tr>
+        <tr class="asset-row" style="background:var(--soft-blush)"><td class="bold">Arka Investment Advisory Services Private Limited <span class="badge-exit">Exited Sep-25</span></td><td>Financial Services</td><td>Purchase of AIF Units</td><td class="center">Jul-Sep-Dec-24</td><td class="center">50</td><td class="center">—</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li><strong>Realized Internal Rate of Return (IRR): 14.62%</strong></li></ul></td></tr>
+        <tr class="asset-row" style="background:var(--soft-blush)"><td class="bold">Quadrillion Finance Private Limited <span class="badge-exit">Exited Oct-25</span></td><td>Financial Services</td><td>Working Capital</td><td class="center">Oct-24, Jan-25,<br>Feb-25</td><td class="center">39.5</td><td class="center">—</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li><strong>Realized Internal Rate of Return (IRR): 16.98%</strong></li></ul></td></tr>
+        <tr class="asset-row" style="background:var(--soft-blush)"><td class="bold">Nitesh Residency Hotels Private Limited – Tranche I <span class="badge-exit">Exited Feb-26</span></td><td>Hospitality</td><td>General Corporate Purposes and Refinancing</td><td class="center">Dec-25</td><td class="center">58</td><td class="center">—</td></tr>
+        <tr class="detail-row"><td colspan="6" style="padding:12px 14px;"><ul class="rationale"><li><strong>Realized Internal Rate of Return (IRR): 24.80%</strong></li><li>New exit in Q4FY26 — the hospitality investment was partially exited, achieving a strong realized return within a short holding period</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="disclaimer-box">Gross tracking IRR mentioned on the page is as per the communication by the underlying Fund, and there is no guarantee or assurance that the same would be achieved at the time of exit. The yield would vary based on various market factors and adherence to the contractual obligation of the investment by the Parties.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PRINCIPAL TERMS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section page-break">
+  <div class="section-label">Fund Terms</div>
+  <div class="section-title">Dezerv Credit Fund: Principal Terms of Investment</div>
+  <div class="divider-accent"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:30%">Parameter</th><th>Indicative Threshold / Objective</th></tr></thead>
+      <tbody>
+        <tr><td class="bold">Nature and Object of Scheme</td><td>Close ended Category II AIF<br>The Scheme aims to primarily invest in SEBI registered Category II AIFs, and select direct investment opportunities</td></tr>
+        <tr><td class="bold">Target Fund Size</td><td>Rs. 250 crore (Greenshoe of additional Rs. 350 crore)</td></tr>
+        <tr><td class="bold">Investment Manager / Sponsor Commitment</td><td>Minimum of 2.5% of the aggregate Capital Commitments or Rs. 5 crore, whichever is lower<sup>#</sup></td></tr>
+        <tr><td class="bold">Scheme Life / Tenure</td><td>6 years from First Close; extendable by 2 years</td></tr>
+        <tr><td class="bold">Target Portfolio Construct</td><td>4–6 private credit funds*</td></tr>
+        <tr><td class="bold">Minimum Commitment Amount</td><td>Rs. 1 Cr</td></tr>
+        <tr><td class="bold">Management Fee</td><td>Investment amount: Rs. 1 Cr – Rs. 5 Cr: 1.75% of invested capital (inclusive of underlying funds' management fees)<br>Investment amount: Rs. 5 Cr – Rs. 25 Cr: 1.50% of invested capital (inclusive of underlying funds' management fees)</td></tr>
+        <tr><td class="bold">Performance Fee</td><td>NIL by Dezerv Credit Fund (However, underlying fund(s) might charge a performance fee)</td></tr>
+        <tr><td class="bold">Other Expenses</td><td>On Actuals</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnotes" style="margin-top:8px;">
+    For further details on various classes, fee structure, and expenses please refer to Private Placement Memorandum and Contribution Agreement<br>
+    *No. of Funds are indicative. Actual number of funds invested in, may vary depending on the fund raise<br>
+    <sup>#</sup>The Investment Manager has contributed Rs. 4.70 Cr as on March 31, 2026
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABOUT DEZERV
+     ═══════════════════════════════════════════════════════════ -->
+<div class="dark-section">
+  <div class="section-label" style="color:var(--accent-light)">About The Manager</div>
+  <h2>About Dezerv</h2>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;margin:20px 0;">
+    <div style="flex:1;min-width:150px;text-align:center;">
+      <div style="font-size:28px;font-weight:700;color:var(--accent-light);">60,000+ Cr</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;">Current cumulative assets under tracking & investment</div>
+    </div>
+    <div style="flex:1;min-width:150px;text-align:center;">
+      <div style="font-size:28px;font-weight:700;color:var(--accent-light);">50,000+ Cr</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;">Assets managed in past by leadership team</div>
+    </div>
+    <div style="flex:1;min-width:150px;text-align:center;">
+      <div style="font-size:28px;font-weight:700;color:var(--accent-light);">50+</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;">Years of cumulative experience of leadership</div>
+    </div>
+  </div>
+  <p style="margin-top:16px;color:rgba(255,255,255,0.35);font-size:11px;"><strong style="color:rgba(255,255,255,0.6);">Backed by:</strong> Premji Invest &bull; Accel Partners &bull; Elevation &bull; Z47</p>
+  <div class="sep" style="background:rgba(255,255,255,0.06);"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px;">
+    <div>
+      <div style="font-size:14px;font-weight:700;color:var(--white);">Vaibhav Porwal</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;">Co-founder at Dezerv. 22+ years in investment management — investment solutions, instrument selection, investment model & asset allocation. Qualified CA.</div>
+    </div>
+    <div>
+      <div style="font-size:14px;font-weight:700;color:var(--white);">Tanay Modi</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;">Investment professional with 6+ years across PE, VC, and private credit managing AUM of ₹600 Cr+. Expertise in deal sourcing, due diligence, fund launch & portfolio management.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DISCLAIMER
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section page-break">
+  <div class="section-title">Disclaimer</div>
+  <div class="divider-accent"></div>
+  <div class="card" style="font-size:9px;color:var(--muted-steel);line-height:1.6;">
+    <p style="margin-bottom:8px;"><strong>Our licenses:</strong> Dezerv Credit Fund is a scheme under Dezerv Alternatives Trust, a Category - II AIF with SEBI Registration no. IN/AIF2/23-24/1345. Dezerv Investments Private Limited (DIPL) is the Investment Manager.</p>
+    <p style="margin-bottom:8px;">Distribution services are offered through Dezerv Distribution Services Private Limited (DDSPL), a wholly owned subsidiary of Dezerv Investments Private Limited (collectively referred to as "Dezerv") vide AMFI Registration No.(ARN)- 248439. DDSPL acts as the distributor to the Fund and may receive distribution fee (by any name whatsoever) from the Fund including the underlying funds.</p>
+    <p style="margin-bottom:8px;"><strong>Past performance:</strong> The past performance of the underlying AIFs is not indicative of future performance. Such past performance may or may not be sustained in future.</p>
+    <p style="margin-bottom:8px;"><strong>Disclosures:</strong> Securities investments are subject to market risks and there is no assurance or guarantee that the objectives of the securities or instruments advised, or portfolio managed by Dezerv will be achieved. Details stated herein are confidential and strictly for the personal information of the recipient. This document should not be reproduced or redistributed to any other person without the prior permission of Dezerv. This document should not be construed to be an offer to buy/sell any securities. Please refer to the private placement memorandum, contribution agreement, and other related documents for securities/ assets/ portfolios specific risk factors. This document is not directed or intended for distribution to or use by any person or entity who is a citizen or resident of or located in any state, country or jurisdiction where such distribution, publication, availability or use would be contrary to local law, regulation or which would subject Dezerv and its affiliates to any registration or licensing requirement within such jurisdiction. The securities stated herein may or may not be eligible for sale in all jurisdictions or to certain categories of investors. Persons who are in possession of this document or may come are required to inform themselves of and to observe such restrictions.</p>
+    <p style="margin-bottom:8px;"><strong>Dezerv analysis:</strong> In the preparation of this document, Dezerv has used information developed in-house, publicly available information and information provided by the respective Fund house. Data can be sourced from Morningstar, Bloomberg, CRISIL, etc and might include assumptions and estimations. Information gathered and data used herein is believed to be from reliable sources. While reasonable care has been made to present reliable data in this document, Dezerv does not guarantee the accuracy or completeness of the data. The data and opinions expressed in this document are as of the date of the document and subject to change from time to time without notice. Dezerv and/or its subsidiary/associates/employees are not liable for any risks/losses pertaining to any assets/securities or investment opportunities available from time to time. The statements made herein may include statements of future expectations and other forward-looking statements that are based on our current views and assumptions. Actual results may differ from expressed or implied performance due to market uncertainties. All performance related information provided herein is not verified by SEBI.</p>
+    <p><strong>External advice:</strong> Please consult your legal, tax and financial advisors to determine the implications or consequences of your investments in such securities/ assets/ portfolios.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="footer">
+  <div class="brand">DEZERV</div>
+  <div>Dezerv Credit Fund — Q4FY26 Investor Update — Quarter Ended March 31, 2026</div>
+  <div style="margin-top:4px;">Private and Confidential. Not for Circulation.</div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// Scroll progress
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('scrollProgress').style.width = pct + '%';
+});
+
+// Nav pill active state
+document.querySelectorAll('.nav-pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.nav-pill').forEach(q => q.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+</script>
+
+<script>
+// Expandable asset rows
+document.addEventListener('click', function(e) {
+  var row = e.target.closest('tr.asset-row');
+  if (!row) return;
+  var detail = row.nextElementSibling;
+  if (detail && detail.classList.contains('detail-row')) {
+    row.classList.toggle('open');
+    detail.classList.toggle('open');
+  }
+});
+</script>
+</body>
+</html>
